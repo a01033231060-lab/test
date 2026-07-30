@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>삼정어린이집 - 아이의 꿈과 웃음이 자라는 행복한 배움터</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        samjeong: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        pastel: {
+                            pink: '#fce7f3',
+                            blue: '#e0f2fe',
+                            green: '#dcfce7',
+                            purple: '#f3e8ff',
+                            orange: '#ffedd5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'GmarketSansMedium', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            word-break: keep-all;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 50%, #fce7f3 100%);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+        }
+        .daum-cafe-badge {
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+        }
+        .blob-bg {
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Top Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav border-b border-amber-100/60 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-400 flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-105 transition-transform duration-200">
+                    <i class="fa-solid fa-child-reaching"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xl font-extrabold text-slate-900 tracking-tight group-hover:text-amber-600 transition-colors">삼정어린이집</span>
+                        <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-100 text-amber-700 rounded-full border border-amber-300">꿈과 사랑의 배움터</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">Samjeong Children's Daycare Center</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-700">
+                <a href="#about" class="hover:text-amber-600 transition-colors">어린이집 소개</a>
+                <a href="#curriculum" class="hover:text-amber-600 transition-colors">보육 및 교육과정</a>
+                <a href="#cafe-news" class="hover:text-amber-600 transition-colors">삼정소식 (다음카페)</a>
+                <a href="#gallery" class="hover:text-amber-600 transition-colors">활동 갤러리</a>
+                <a href="#contact" class="hover:text-amber-600 transition-colors">오시는 길</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="hidden sm:flex items-center space-x-3">
+                <a href="https://cafe.daum.net/sjmkids" target="_blank" rel="noopener noreferrer" class="daum-cafe-badge text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center space-x-2">
+                    <i class="fa-solid fa-mug-hot text-sm"></i>
+                    <span>다음 카페 방문</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <button onclick="openConsultModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-2xl text-xs font-bold shadow-md hover:shadow-amber-500/30 transition-all">
+                    <i class="fa-solid fa-paper-plane mr-1"></i> 입학 상담 신청
+                </button>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-amber-50">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-amber-100 px-6 py-5 space-y-4 shadow-lg">
+            <a href="#about" onclick="toggleMobileMenu()" class="block font-medium text-slate-700 hover:text-amber-600">어린이집 소개</a>
+            <a href="#curriculum" onclick="toggleMobileMenu()" class="block font-medium text-slate-700 hover:text-amber-600">보육 및 교육과정</a>
+            <a href="#cafe-news" onclick="toggleMobileMenu()" class="block font-medium text-slate-700 hover:text-amber-600">삼정소식 (다음카페)</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block font-medium text-slate-700 hover:text-amber-600">활동 갤러리</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block font-medium text-slate-700 hover:text-amber-600">오시는 길</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col space-y-2">
+                <a href="https://cafe.daum.net/sjmkids" target="_blank" class="w-full text-center daum-cafe-badge text-white py-2.5 rounded-xl text-xs font-bold shadow">
+                    다음 카페 바로가기 (sjmkids)
+                </a>
+                <button onclick="toggleMobileMenu(); openConsultModal()" class="w-full bg-amber-500 text-white py-2.5 rounded-xl text-xs font-bold shadow">
+                    입학 상담 신청하기
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="pt-28 pb-16 md:pt-36 md:pb-24 hero-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full border border-amber-200/60 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-xs font-bold text-slate-700">2026학년도 신입 및 전입 원아 모집 중</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight">
+                        아이들이 마음껏 <span class="text-amber-600 underline decoration-amber-300 decoration-wavy">스스로 놀며</span><br>
+                        행복하게 자라는 <span class="text-sky-600">삼정어린이집</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        개정 표준보육과정과 누리과정을 기반으로 영유아의 권리를 존중하고,<br class="hidden sm:inline">
+                        긍정적인 상호작용과 자연 놀이를 통해 매일매일 웃음꽃을 피워갑니다.
+                    </p>
+
+                    <!-- Feature Badges -->
+                    <div class="pt-2 flex flex-wrap gap-2 justify-center lg:justify-start">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1.5 rounded-xl font-semibold"><i class="fa-solid fa-leaf mr-1"></i> ESG 친환경 보육</span>
+                        <span class="bg-sky-100 text-sky-800 text-xs px-3 py-1.5 rounded-xl font-semibold"><i class="fa-solid fa-heart mr-1"></i> 긍정적 상호작용</span>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-3 py-1.5 rounded-xl font-semibold"><i class="fa-solid fa-shapes mr-1"></i> 표준보육 & 누리과정</span>
+                        <span class="bg-amber-100 text-amber-800 text-xs px-3 py-1.5 rounded-xl font-semibold"><i class="fa-solid fa-apple-whole mr-1"></i> 안전한 바른 먹거리</span>
+                    </div>
+
+                    <!-- Call To Action Group -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-3 sm:space-y-0 sm:space-x-4">
+                        <button onclick="openConsultModal()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-white px-7 py-4 rounded-2xl text-sm font-bold shadow-lg shadow-amber-500/30 hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-regular fa-calendar-check text-lg"></i>
+                            <span>입학/보육 상담 신청</span>
+                        </button>
+                        <a href="https://cafe.daum.net/sjmkids" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-6 py-4 rounded-2xl text-sm font-bold shadow-sm hover:shadow-md transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-mug-hot text-amber-500 text-lg"></i>
+                            <span>공식 다음 카페 구경하기</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image Showcase -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="w-full h-[360px] sm:h-[420px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative group">
+                            <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&q=80&w=800" alt="삼정어린이집 아이들의 활동" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-white">
+                                <span class="bg-amber-500/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-md mb-2 inline-block">행복한 상호작용</span>
+                                <h3 class="text-xl font-bold">"스스로 놀아야 한다, 놀이는 경쟁력이다!"</h3>
+                                <p class="text-xs text-amber-100 mt-1">삼정어린이집 다음 카페(cafe.daum.net/sjmkids)에서 생생한 일상을 확인해보세요.</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Stat Badges -->
+                        <div class="absolute -top-5 -left-5 bg-white p-4 rounded-2xl shadow-xl border border-amber-100 hidden sm:flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg">
+                                <i class="fa-solid fa-face-smile"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">영유아 권리 존중</p>
+                                <p class="text-sm font-bold text-slate-800">100% 자율적 놀이 중심</p>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-5 -right-5 bg-white p-4 rounded-2xl shadow-xl border border-amber-100 hidden sm:flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-lg">
+                                <i class="fa-solid fa-users text-sky-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">소통하는 따뜻한 커뮤니티</p>
+                                <p class="text-sm font-bold text-slate-800">Daum Cafe 수시 소통</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: About & Philosophy -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-wider text-amber-600 uppercase bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-200">About Samjeong</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-3">아이들의 오늘이 행복한 삼정어린이집</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    삼정어린이집은 따뜻한 관심과 긍정적인 상호작용 속에서 아이들이 스스로 탐구하고 성장의 기쁨을 누릴 수 있도록 세심하게 보육합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-amber-50/50 rounded-3xl p-8 border border-amber-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-amber-500 text-white rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20 mb-6">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">놀이 중심 개정표준보육과정</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            아이들 스스로 질문하고 신나게 탐구할 수 있는 주도적 놀이 환경을 조성합니다. 0~2세 영아부터 3~5세 누리과정까지 맞춤형 배움을 선사합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-amber-200/60 flex items-center text-xs font-bold text-amber-700">
+                        <span>자연탐구 · 예술경험 · 신체운동</span>
+                        <i class="fa-solid fa-chevron-right ml-auto text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-sky-50/50 rounded-3xl p-8 border border-sky-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-sky-500 text-white rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-sky-500/20 mb-6">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">긍정적 상호작용 & 권리 존중</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            교사와 영유아 간의 존중과 공감을 바탕으로 심리적 안정감을 심어줍니다. 개별 흥미와 성장 속도를 배려하는 세심한 보육장학을 실천합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sky-200/60 flex items-center text-xs font-bold text-sky-700">
+                        <span>영유아 권리 선언 준수</span>
+                        <i class="fa-solid fa-chevron-right ml-auto text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-emerald-50/50 rounded-3xl p-8 border border-emerald-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/20 mb-6">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">부모 소통 & ESG 안심 환경</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            다음 카페(sjmkids)를 통한 투명한 일상 공유, 부모 상담실 운영, 위생적인 영양 식단 및 미세먼지 안심 관리로 부모님이 마음 놓을 수 있습니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-emerald-200/60 flex items-center text-xs font-bold text-emerald-700">
+                        <span>친환경 위생 관리 및 안심 급식</span>
+                        <i class="fa-solid fa-chevron-right ml-auto text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Curriculum & Classes -->
+    <section id="curriculum" class="py-20 bg-slate-50 border-y border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-wider text-sky-600 uppercase bg-sky-50 px-3.5 py-1.5 rounded-full border border-sky-200">Curriculum</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-3">연령별 보육과정 & 주요 활동</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    발달 단계에 꼭 맞춘 영유아 중심의 표준 보육 프로그램입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Program 1: 0~2세 영아반 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-6 items-start">
+                    <div class="w-16 h-16 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl shrink-0 font-bold">
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-slate-900">0~2세 영아 보육과정</h3>
+                            <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-lg">기본생활 & 오감탐색</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            따뜻한 애착 형성을 기본으로 애정 어린 스킨십과 신체/음률 탐색 놀이를 진행합니다. 올바른 식습관과 배변 훈련 등 기본생활 습관을 형성합니다.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-1.5 pt-2">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-pink-500 mr-2"></i> 오감 만족 감각 탐색 및 음률놀이</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-pink-500 mr-2"></i> 교사와의 일대일 애착 형성을 위한 긍정 상호작용</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Program 2: 3~5세 누리과정 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-6 items-start">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0 font-bold">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-slate-900">3~5세 누리과정 (유아반)</h3>
+                            <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg">자율성 & 자율탐구</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            신체운동·건강, 의사소통, 사회관계, 예술경험, 자연탐구 5개 영역을 유기적으로 연계한 창의놀이 중심으로 초등학교 전이 교육까지 아우릅니다.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-1.5 pt-2">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-amber-500 mr-2"></i> 또래와의 cooperative 놀이 및 사회성 발달</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-amber-500 mr-2"></i> 생각의 힘을 키우는 북위젯 영어놀이 및 누리체험</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Program Highlights Grid -->
+            <div class="mt-12 bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="space-y-3 text-center lg:text-left">
+                        <span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full font-bold">특별활동 Highlights</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold">다양한 특별 체험 프로그램</h3>
+                        <p class="text-amber-100 text-sm max-w-xl">
+                            영어 놀이, 신체 체육활동, 자연 탐구 야외체험, 식물 가꾸기 등 다채로운 프로그램으로 아이들의 잠재력을 끌어올립니다.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full lg:w-auto">
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center">
+                            <i class="fa-solid fa-language text-2xl mb-2 text-amber-200"></i>
+                            <p class="text-xs font-bold">북위젯 영어</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center">
+                            <i class="fa-solid fa-child text-2xl mb-2 text-amber-200"></i>
+                            <p class="text-xs font-bold">신체 유아체육</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center">
+                            <i class="fa-solid fa-tree text-2xl mb-2 text-amber-200"></i>
+                            <p class="text-xs font-bold">자연생태 체험</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center">
+                            <i class="fa-solid fa-palette text-2xl mb-2 text-amber-200"></i>
+                            <p class="text-xs font-bold">창의 미술활동</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Daum Cafe News Feed Section -->
+    <section id="cafe-news" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <div class="inline-flex items-center space-x-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold mb-3">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <span>cafe.daum.net/sjmkids</span>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-slate-900">삼정 소식과 부모 상담실</h2>
+                    <p class="text-slate-600 mt-2 text-sm">다음 카페에 실시간 업데이트되는 어린이집 일상과 주요 소식입니다.</p>
+                </div>
+                <a href="https://cafe.daum.net/sjmkids" target="_blank" rel="noopener noreferrer" class="mt-4 md:mt-0 text-amber-600 font-bold text-sm hover:underline flex items-center space-x-1">
+                    <span>카페 전체 게시글 보기</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Cafe Board Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cafe Item 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-amber-300 hover:shadow-md transition">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                        <span class="bg-amber-100 text-amber-700 font-semibold px-2.5 py-0.5 rounded-md">운영안내</span>
+                        <span>2026.07.28</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base hover:text-amber-600 cursor-pointer line-clamp-1">
+                        <a href="https://cafe.daum.net/sjmkids" target="_blank">2026학년도 삼정어린이집 운영 안내 및 신학기 오리엔테이션</a>
+                    </h4>
+                    <p class="text-slate-600 text-xs mt-2 line-clamp-2">
+                        어린이집 연간 보육계획 및 등하원 안전 규칙, 영유아 건강검진 안내사항을 전달해 드립니다.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>작성자: 삼정어린이집</span>
+                        <span class="text-amber-600 font-bold"><i class="fa-regular fa-comment mr-1"></i> 카페에서 보기</span>
+                    </div>
+                </div>
+
+                <!-- Cafe Item 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-amber-300 hover:shadow-md transition">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                        <span class="bg-emerald-100 text-emerald-700 font-semibold px-2.5 py-0.5 rounded-md">보육과정</span>
+                        <span>2026.07.25</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base hover:text-amber-600 cursor-pointer line-clamp-1">
+                        <a href="https://cafe.daum.net/sjmkids" target="_blank">삼정어린이집 긍정적인 상호작용의 실제 (심화 장학)</a>
+                    </h4>
+                    <p class="text-slate-600 text-xs mt-2 line-clamp-2">
+                        아이들의 놀이 속 마음을 이해하고 경청하는 긍정적 언어 상호작용 보육장학 내용 공유입니다.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>작성자: 삼정어린이집</span>
+                        <span class="text-amber-600 font-bold"><i class="fa-regular fa-comment mr-1"></i> 카페에서 보기</span>
+                    </div>
+                </div>
+
+                <!-- Cafe Item 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-amber-300 hover:shadow-md transition">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                        <span class="bg-sky-100 text-sky-700 font-semibold px-2.5 py-0.5 rounded-md">영양/건강</span>
+                        <span>2026.07.20</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base hover:text-amber-600 cursor-pointer line-clamp-1">
+                        <a href="https://cafe.daum.net/sjmkids" target="_blank">이번 달 안심 영양 식단표 및 미세먼지 수치 대응 가이드</a>
+                    </h4>
+                    <p class="text-slate-600 text-xs mt-2 line-clamp-2">
+                        우리 아이들의 신체 발달에 필요한 친환경 제철 식재료 위주의 주간 식단표를 확인하세요.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>작성자: 삼정어린이집</span>
+                        <span class="text-amber-600 font-bold"><i class="fa-regular fa-comment mr-1"></i> 카페에서 보기</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daum Cafe Banner -->
+            <div class="mt-10 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-4 text-center sm:text-left">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold">"부모 상담실 & 활동 사진은 다음 카페에서!"</h4>
+                        <p class="text-slate-400 text-xs mt-1">카페 회원으로 가입하시면 내 아이의 반별 개별 소식과 앨범을 확인하실 수 있습니다.</p>
+                    </div>
+                </div>
+                <a href="https://cafe.daum.net/sjmkids" target="_blank" rel="noopener noreferrer" class="daum-cafe-badge text-white px-6 py-3 rounded-xl text-xs font-bold shrink-0 hover:opacity-90 transition">
+                    daum.net/sjmkids 이동하기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Photo Gallery Section -->
+    <section id="gallery" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-wider text-emerald-600 uppercase bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200">Happy Moments</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-3">아이들의 행복한 일상 갤러리</h2>
+                <p class="text-slate-600 mt-2 text-sm">자연과 어우러져 스스로 웃고 배우는 삼정 어린이들의 모습입니다.</p>
+
+                <!-- Gallery Category Buttons -->
+                <div class="flex flex-wrap justify-center gap-2 mt-8" id="galleryFilters">
+                    <button onclick="filterGallery('all')" class="gallery-btn active px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white shadow">전체보기</button>
+                    <button onclick="filterGallery('outdoor')" class="gallery-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">야외 & 자연탐구</button>
+                    <button onclick="filterGallery('art')" class="gallery-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">미술 & 표현놀이</button>
+                    <button onclick="filterGallery('event')" class="gallery-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">원내 행사 & 절기</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+                
+                <!-- Item 1 -->
+                <div class="gallery-item outdoor group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&q=80&w=600" alt="자연 체험" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">야외 & 자연탐구</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900 text-sm">신나는 야외 흙놀이 및 생태 관찰</h4>
+                        <p class="text-xs text-slate-500 mt-1">자연 속에서 흙과 나뭇잎을 직접 만지며 오감을 넓혀갑니다.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item art group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&q=80&w=600" alt="창의 미술" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-purple-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">미술 & 표현놀이</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900 text-sm">알록달록 손가락 물감 그리기</h4>
+                        <p class="text-xs text-slate-500 mt-1">자유로운 색채 표현을 통해 상상력과 도파민을 채우는 시간.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item event group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=600" alt="원내 행사" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">원내 행사 & 절기</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900 text-sm">친구들과 함께하는 요리 교실</h4>
+                        <p class="text-xs text-slate-500 mt-1">반가운 절기 음식 만들기 체험으로 성취감을 느껴봅니다.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item outdoor group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&q=80&w=600" alt="신체 놀이" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">야외 & 자연탐구</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900 text-sm">신나는 미니 올림픽 체육활동</h4>
+                        <p class="text-xs text-slate-500 mt-1">대근육 발달 및 협동심을 길러주는 유아 체육 프로그램.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="gallery-item art group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1560785496-3c9d22f773cd?auto=format&fit=crop&q=80&w=600" alt="북위젯 영어" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-sky-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">북위젯 영어</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900 text-sm">영어로 노는 스토링텔링 동화 교실</h4>
+                        <p class="text-xs text-slate-500 mt-1">자연스럽게 익히는 챈트와 입체 북놀이 시간.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="gallery-item event group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=600" alt="졸업 행사" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">원내 행사 & 절기</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900 text-sm">마음을 전하는 졸업식 & 수료식</h4>
+                        <p class="text-xs text-slate-500 mt-1">새로운 출발을 축하하는 따뜻했던 하루의 기록.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Admissions & FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-wider text-purple-600 uppercase bg-purple-50 px-3.5 py-1.5 rounded-full border border-purple-200">Q&A</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-3">자주 묻는 질문 (FAQ)</h2>
+                <p class="text-slate-600 mt-2 text-sm">학부모님들께서 입학 안내 시 자주 문의하시는 질문입니다.</p>
+            </div>
+
+            <!-- Accordion List -->
+            <div class="space-y-4">
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+                        <span>Q. 입학 신청 및 상담 절차는 어떻게 되나요?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden p-5 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                        상단의 <strong>[입학 상담 신청]</strong> 버튼 또는 전화로 사전 상담 예약을 진행해 주시면 됩니다. 원내 시설 견학 및 보육 프로그램에 대해 원장님과 개별 상담을 받으실 수 있습니다.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+                        <span>Q. 아이들의 식단 및 먹거리는 어떻게 관리되나요?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden p-5 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                        어린이급식관리지원센터 표준 식단을 준수하며, 당일 수급한 신선한 친환경 제철 식재료로 영양사가 직접 조리합니다. 매월 주간 식단표가 다음 카페를 통해 게시됩니다.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition">
+                        <span>Q. 다음 카페(sjmkids) 가입 절차는 어떻게 되나요?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden p-5 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                        <a href="https://cafe.daum.net/sjmkids" target="_blank" class="text-amber-600 underline">https://cafe.daum.net/sjmkids</a>에 접속 후 원아명/학부모 성함으로 가입 신청을 주시면, 등원 승인 확인 후 원내 소식 및 반별 앨범 권한이 부여됩니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Contact & Location Section -->
+    <section id="contact" class="py-20 bg-slate-900 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Contact info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold tracking-wider text-amber-400 uppercase bg-amber-400/10 px-3.5 py-1.5 rounded-full border border-amber-400/30">Location & Info</span>
+                    <h2 class="text-3xl font-extrabold text-white">삼정어린이집 오시는 길</h2>
+                    <p class="text-slate-400 text-sm">
+                        따뜻한 선생님들과 사랑스러운 아이들이 기다리는 곳입니다.<br>언제든 편하게 상담 문의해 주세요.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">주소</p>
+                                <p class="text-sm font-semibold text-white mt-0.5">부산광역시 부산진구 엄광로208번길 80-1 (가야동)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">상담 전화번호</p>
+                                <p class="text-sm font-semibold text-white mt-0.5">
+                                    <a href="tel:051-895-5529" class="hover:text-amber-400 underline">051-895-5529</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">공식 다음 카페</p>
+                                <a href="https://cafe.daum.net/sjmkids" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-amber-400 underline hover:text-amber-300">
+                                    cafe.daum.net/sjmkids
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">운영 시간</p>
+                                <p class="text-sm font-semibold text-white mt-0.5">월~금: 07:30 ~ 19:30 (맞춤/기본/연장 보육)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button onclick="openConsultModal()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 rounded-2xl shadow-lg transition text-sm">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> 온라인 상담 예약 작성하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Map Visual Box -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-800 rounded-3xl p-4 border border-slate-700 shadow-2xl relative overflow-hidden">
+                        <div class="h-[380px] w-full rounded-2xl bg-slate-700 flex flex-col items-center justify-center relative group">
+                            <!-- Map Placeholder Image/Visual -->
+                            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=800" alt="지도 위치" class="w-full h-full object-cover opacity-40">
+                            
+                            <div class="absolute inset-0 bg-slate-900/40 flex flex-col items-center justify-center p-6 text-center">
+                                <div class="w-16 h-16 rounded-full bg-amber-500 text-white flex items-center justify-center text-3xl shadow-xl animate-bounce mb-3">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-white">삼정어린이집</h4>
+                                <p class="text-xs text-slate-300 mt-1">부산광역시 부산진구 엄광로208번길 80-1</p>
+                                <div class="mt-4 flex space-x-3">
+                                    <a href="https://map.kakao.com" target="_blank" class="bg-amber-400 text-slate-900 text-xs font-bold px-4 py-2 rounded-xl shadow hover:bg-amber-300 transition">
+                                        카카오맵 길찾기
+                                    </a>
+                                    <a href="tel:051-895-5529" class="bg-white/20 text-white text-xs font-bold px-4 py-2 rounded-xl backdrop-blur-md hover:bg-white/30 transition">
+                                        전화 걸기
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 py-10 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="font-bold text-slate-300">삼정어린이집 | 대표자/원장 안내</p>
+                <p class="mt-1">주소: 부산광역시 부산진구 엄광로208번길 80-1 | TEL: 051-895-5529</p>
+                <p class="mt-0.5">공식 커뮤니티: cafe.daum.net/sjmkids</p>
+            </div>
+            <p class="text-slate-600">© 2026 삼정어린이집. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Online Admission Consultation Modal -->
+    <div id="consultModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeConsultModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 text-xl p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-xl font-bold mx-auto mb-3">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900">입학 & 보육 상담 신청</h3>
+                <p class="text-xs text-slate-500 mt-1">정보를 남겨주시면 원장님이 확인 후 친절히 연락드리겠습니다.</p>
+            </div>
+
+            <form onsubmit="handleConsultSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">학부모 성함 *</label>
+                    <input type="text" id="parentName" required placeholder="예: 김민서" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">자녀 이름</label>
+                        <input type="text" id="childName" placeholder="예: 김하준" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">자녀 연령 / 출생연도</label>
+                        <select id="childAge" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                            <option>만 0세 (영아반)</option>
+                            <option>만 1세 (영아반)</option>
+                            <option>만 2세 (영아반)</option>
+                            <option>만 3세 (유아반)</option>
+                            <option>만 4~5세 (유아반)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">연락처 *</label>
+                    <input type="tel" id="parentPhone" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">문의 사항</label>
+                    <textarea id="consultMemo" rows="3" placeholder="입학 예정 시기, 차량 운행 문의 등 궁금한 점을 적어주세요." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 outline-none resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition text-sm">
+                    상담 신청 제출하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Feedback UI -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl z-50 hidden flex items-center space-x-3 text-xs sm:text-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastMsg">신청이 완료되었습니다.</span>
+    </div>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        // Mobile Drawer Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Consult Modal Actions
+        function openConsultModal() {
+            document.getElementById('consultModal').classList.remove('hidden');
+        }
+
+        function closeConsultModal() {
+            document.getElementById('consultModal').classList.add('hidden');
+        }
+
+        // Form Submit Handler
+        function handleConsultSubmit(event) {
+            event.preventDefault();
+            const parentName = document.getElementById('parentName').value;
+            closeConsultModal();
+            showToast(`${parentName} 학부모님, 상담 신청이 정상 접수되었습니다. 안내 전화 드리겠습니다!`);
+            event.target.reset();
+        }
+
+        // Gallery Filter Logic
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const btns = document.querySelectorAll('.gallery-btn');
+
+            // Toggle Button Styles
+            btns.forEach(btn => {
+                btn.className = 'gallery-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+            });
+            event.currentTarget.className = 'gallery-btn active px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white shadow';
+
+            // Filter Items
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // FAQ Toggle Logic
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
